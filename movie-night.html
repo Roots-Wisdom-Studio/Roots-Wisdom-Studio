@@ -3,159 +3,63 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Big Hero 6 Movie Night — Roots &amp; Wisdom Studio</title>
-<meta name="description" content="Past event: August 14, 2026 Parents’ Night Out and Big Hero 6 Movie Night at Roots &amp; Wisdom Studio. Registration is closed."/>
+<title>Kids’ Christmas Movie Night: Klaus — Roots &amp; Wisdom Studio</title>
+<meta name="description" content="Friday, December 11, 2026: a free, cozy kids’ showing of Klaus at Roots &amp; Wisdom Studio. Drop-off 5:00 PM, movie 5:30–7:30 PM. RSVP by end of day Monday, December 7."/>
 <link rel="canonical" href="https://rootsandwisdomstudio.com/movie-night"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://rootsandwisdomstudio.com/movie-night"/>
+<meta property="og:title" content="Kids’ Christmas Movie Night: Klaus — Roots &amp; Wisdom Studio"/>
+<meta property="og:description" content="Friday, December 11 · FREE EVENT · RSVP by end of day Monday, December 7"/>
+<meta property="og:image" content="https://rootsandwisdomstudio.com/assets/movie-night-klaus-2026.jpg"/>
+<meta property="og:image:width" content="1102"/>
+<meta property="og:image:height" content="1427"/>
+<meta name="theme-color" content="#173e2d"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --green-deep:#2E5020;--green-mid:#5A7A3A;--green-sage:#8FAF72;--green-light:#D6E8C0;
-  --terra:#B85C38;--terra-light:#D4845E;--terra-pale:#F2DDD3;
-  --cream:#FAF3E8;--warm-white:#FFFDF8;
-  --gold:#C9A84C;--gold-light:#E8D08A;
-  --text-dark:#2A1F14;--text-mid:#5C4033;--text-light:#8A7060;
+  --green-deep:#2E5020;--green-sage:#8FAF72;
+  --cream:#FAF3E8;--gold:#d4af60;
+  --poster-green:#173e2d;--poster-red:#931222;
   --font-h:'Lora',Georgia,serif;--font-b:'DM Sans','Segoe UI',system-ui,sans-serif;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{font-size:16px;} /* Slightly smaller base for better fit */
-body{font-family:var(--font-b);background:var(--cream);color:var(--text-dark);min-height:100vh;display:flex;flex-direction:column;}
+body{font-family:var(--font-b);background:var(--poster-green);color:var(--cream);min-height:100vh;display:flex;flex-direction:column;}
 
-/* TOP BAR */
-.topbar{background:var(--green-deep);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+/* TOP BAR (matches the rest of the site) */
+.topbar{background:var(--green-deep);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;}
 .back-link{color:rgba(255,255,255,.65);font-size:.8rem;text-decoration:none;letter-spacing:.5px;text-transform:uppercase;transition:color .2s;display:flex;align-items:center;gap:6px;}
 .back-link:hover{color:#fff;}
 .back-link::before{content:'←';}
-.topbar-brand{font-family:var(--font-h);color:var(--cream);font-size:0.95rem;}
+.topbar-brand{font-family:var(--font-h);color:var(--cream);font-size:.95rem;}
 .topbar-phone{font-size:.75rem;color:var(--green-sage);}
 .topbar-phone a{color:inherit;text-decoration:none;}
 
-/* LAYOUT */
-.page{flex:1;display:grid;grid-template-columns:1fr 440px;max-width:1180px;margin:0 auto;width:100%;padding:30px 24px;gap:40px;align-items:start;}
+/* POSTER */
+main{width:100%;max-width:720px;margin:0 auto;padding:20px 16px 32px;}
+.poster{position:relative;}
+.poster img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+/* Tap areas sit exactly over the Trailer and Register buttons drawn on the poster */
+.poster a{position:absolute;top:75.05%;width:31.2%;height:8.27%;border-radius:8px;outline-offset:4px;}
+.poster .hot-trailer{left:17.88%;}
+.poster .hot-register{left:50.9%;}
 
-/* LEFT — INFO */
-.left-col h1{font-family:var(--font-h);font-size:2.2rem;color:var(--green-deep);line-height:1.1;margin-bottom:6px;}
-.left-col h1 em{color:var(--terra);font-style:italic;font-weight:400;}
-.eyebrow{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:10px;}
-.intro-p{font-size:.92rem;color:var(--text-mid);line-height:1.6;margin-bottom:12px;max-width:50ch;}
-.divider{width:36px;height:2px;background:var(--terra);border-radius:1px;margin:16px 0;}
+/* BUTTONS UNDER THE POSTER */
+.buttons{display:flex;gap:12px;margin-top:16px;}
+.btn{flex:1;display:block;padding:15px 12px;text-align:center;text-decoration:none;color:#fff9e9;font-family:var(--font-h);font-size:1.15rem;font-weight:600;border:2px solid var(--gold);border-radius:8px;transition:filter .2s;}
+.btn:hover{filter:brightness(1.12);}
+.btn-trailer{background:#18462e;}
+.btn-register{background:var(--poster-red);}
+.btn:focus-visible,.poster a:focus-visible{outline:4px solid #fff;}
+.note{margin-top:14px;text-align:center;font-size:.85rem;color:rgba(250,243,232,.75);line-height:1.5;}
+.note a{color:inherit;}
 
-.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px;}
-.detail-item{background:white;border-radius:10px;padding:12px;border:1.5px solid var(--green-light);}
-.detail-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-light);margin-bottom:3px;font-weight:600;}
-.detail-value{font-family:var(--font-h);font-size:1rem;color:var(--green-deep);}
-
-/* DEADLINE NOTE */
-.deadline-note {
-  background: var(--terra-pale);
-  border-left: 4px solid var(--terra);
-  border-radius: 8px;
-  padding: 16px;
-  margin: 20px 0;
-}
-.deadline-title {
-  font-weight: 700;
-  color: var(--terra);
-  font-size: 0.9rem;
-  margin-bottom: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.deadline-text {
-  font-size: 0.88rem;
-  color: var(--text-dark);
-  line-height: 1.5;
-}
-
-/* RIGHT — FORM */
-.form-card{background:white;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.06);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--green-light);position:sticky;top:20px;}
-.form-head{background:var(--green-deep);padding:18px 22px;color:var(--cream);}
-.form-eye{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light);font-weight:600;margin-bottom:4px;}
-.form-title{font-family:var(--font-h);font-size:1.25rem;color:var(--cream);line-height:1.15;}
-.form-sub{font-size:.78rem;color:rgba(255,255,255,.72);margin-top:4px;line-height:1.45;}
-
-.form-body{padding:20px 22px 24px;}
-.field{margin-bottom:12px;}
-.label{display:block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-mid);margin-bottom:4px;}
-.label .req{color:var(--terra);}
-.input,.textarea{width:100%;padding:9px 12px;border:1.5px solid var(--green-light);border-radius:8px;font-family:var(--font-b);font-size:.88rem;color:var(--text-dark);background:var(--warm-white);outline:none;transition:border-color .15s;}
-.input:focus,.textarea:focus{border-color:var(--green-mid);box-shadow:0 0 0 3px rgba(90,122,58,.08);}
-.textarea{min-height:50px;resize:vertical;}
-.input.invalid{border-color:var(--terra);}
-
-/* CREW PRICING BOX */
-.pricing-box {
-  background: var(--warm-white);
-  border: 1.5px solid var(--green-light);
-  border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 16px;
-}
-.pricing-title {
-  font-size: .7rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--terra);
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.pricing-total {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--green-deep);
-  margin-bottom: 6px;
-}
-.pricing-details {
-  font-size: .75rem;
-  color: var(--text-mid);
-  line-height: 1.4;
-}
-
-/* ZELLE BOX */
-.zelle-box{
-  background: #fff;
-  border: 1.5px dashed var(--gold);
-  border-radius: 10px;
-  padding: 20px;
-  text-align: center;
-  margin-top: 5px;
-}
-.zelle-qr{
-  width: 100%;
-  max-width: 280px;
-  height: auto;
-  margin: 0 auto 10px;
-  display: block;
-}
-.zelle-info{
-  font-size: .82rem;
-  color: var(--text-mid);
-  line-height: 1.5;
-}
-.zelle-memo {
-  display: inline-block;
-  background: var(--terra-pale);
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: .8rem;
-  margin-top: 8px;
-  color: var(--terra);
-  font-weight: 700;
-}
-
-.submit-btn{width:100%;background:var(--terra);color:white;border:none;padding:14px;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s;font-family:var(--font-b);margin-top:20px;letter-spacing:.5px;text-transform:uppercase;}
-.submit-btn:hover{background:#9C4D2D;}
-
-.success-state{padding:30px 20px;text-align:center;display:none;}
-.success-state.show{display:block;}
-.success-icon{width:56px;height:56px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:1.8rem;color:var(--green-deep);font-weight:700;}
-.success-state h3{font-family:var(--font-h);font-size:1.3rem;color:var(--green-deep);margin-bottom:8px;}
-.success-state p{font-size:.88rem;color:var(--text-mid);line-height:1.6;margin-bottom:6px;}
-.error-msg{background:var(--terra-pale);color:var(--terra);padding:8px 12px;border-radius:8px;font-size:.8rem;margin-top:8px;display:none;}
-
-@media(max-width:880px){
-  .page{grid-template-columns:1fr;padding:20px 16px;gap:24px;}
-  .form-card{position:static;}
+@media(max-width:560px){
+  .topbar{padding:10px 16px;}
+  .topbar-phone{display:none;}
+  main{padding:12px 10px 24px;}
+  .buttons{flex-direction:column;gap:10px;}
 }
 </style>
 </head>
@@ -167,46 +71,20 @@ body{font-family:var(--font-b);background:var(--cream);color:var(--text-dark);mi
   <span class="topbar-phone"><a href="tel:4157912557">415-791-2557</a></span>
 </div>
 
-<div class="page">
-  <div class="left-col">
-    <p class="eyebrow">Past Community Event · August 14, 2026</p>
-    <h1>Parents’ Night Out &amp;<br><em>Movie Night: Big Hero 6</em></h1>
-    <div class="divider"></div>
-    <p class="intro-p">A night of adventure for the kids, a well-deserved break for you. Join our Sitio Alegre Capoeira crew at Roots and Wisdom Studio for a cinematic evening in San Fransokyo!</p>
-    
-    <div class="details-grid">
-      <div class="detail-item">
-        <div class="detail-label">When</div>
-        <div class="detail-value">Friday, August 14, 2026</div>
-      </div>
-      <div class="detail-item">
-        <div class="detail-label">Time</div>
-        <div class="detail-value">5:00 – 7:30 PM</div>
-      </div>
-      <div class="detail-item">
-        <div class="detail-label">Where</div>
-        <div class="detail-value">Roots &amp; Wisdom Studio</div>
-      </div>
-      <div class="detail-item">
-        <div class="detail-label">Included</div>
-        <div class="detail-value">Drinks &amp; Snacks</div>
-      </div>
-    </div>
-
-    <h2 style="font-family:var(--font-h);color:var(--green-deep);margin-bottom:8px;font-size:1.3rem;">Kids: Bring Your Crew!</h2>
-    <p class="intro-p">Invite your friends, cousins, and family to join the movie night! We’ll have plenty of popcorn, drinks, and a cozy setup to enjoy the story of Baymax and Hiro.</p>
-
-    <h2 style="font-family:var(--font-h);color:var(--green-deep);margin-bottom:8px;font-size:1.3rem;">Parents: Your Time is Yours.</h2>
-    <p class="intro-p">Drop off the kids and enjoy a quiet dinner in Walnut Creek or time for yourself. Want to stay? You’re more than welcome to watch with us and connect with our community.</p>
-    
-    <p class="intro-p"><strong>This event has ended. Registration and payment are closed.</strong></p>
+<main>
+  <div class="poster">
+    <img src="/assets/movie-night-klaus-2026.jpg" width="1102" height="1427" alt="Kids’ Movie Night: Klaus. Parents, take the evening for yourselves. Friday, December 11, 2026. Drop-off at 5:00 PM. Movie from 5:30–7:30 PM. Free event. Snacks and beverages will be provided. Kids are welcome to bring their favorite snacks, blanket or pillow. RSVP by end of day Monday, December 7. Roots &amp; Wisdom Studio. Move. Grow. Connect."/>
+    <a class="hot-trailer" href="https://www.youtube.com/watch?v=taE3PwurhYM" target="_blank" rel="noopener" aria-label="Watch the Klaus trailer (opens YouTube)"></a>
+    <a class="hot-register" href="https://form.jotform.com/263320359142047" aria-label="Register for Kids’ Movie Night"></a>
   </div>
 
-  <div class="form-card">
-    <div class="form-head"><div class="form-eye">Past Event</div><div class="form-title">Registration Closed</div><div class="form-sub">August 14, 2026 Movie Night</div></div>
-    <div class="form-body"><p>These details are preserved as a past community event.</p><p><a href="mailto:hello@rootsandwisdomstudio.com?subject=Upcoming%20Family%20Events">Ask about upcoming family events →</a></p></div>
+  <div class="buttons">
+    <a class="btn btn-trailer" href="https://www.youtube.com/watch?v=taE3PwurhYM" target="_blank" rel="noopener">▶ Watch the Trailer</a>
+    <a class="btn btn-register" href="https://form.jotform.com/263320359142047">Register for Movie Night</a>
   </div>
-</div>
+
+  <p class="note">Questions? Call or text <a href="tel:4157912557">415-791-2557</a> or email <a href="mailto:hello@rootsandwisdomstudio.com?subject=Kids%E2%80%99%20Movie%20Night">hello@rootsandwisdomstudio.com</a>.</p>
+</main>
 
 </body>
 </html>
