@@ -10,8 +10,8 @@ export const TIERS=[['FOUNDERS','Founders Launch Rate',195,4],['EARLY','Early Re
 export const OPTIONS=[
  {id:'nov-on1',month:'November 2026',style:'On1',name:'Precision & Flow',time:'6:30–7:50 PM',dates:'Mondays · Nov 9, 16, 23, 30',sku:'AOS-NOV26-ON1',starts:'2026-11-09T18:30:00-08:00'},
  {id:'nov-on2',month:'November 2026',style:'On2',name:'Connection & Musicality',time:'8:00–9:20 PM',dates:'Mondays · Nov 9, 16, 23, 30',sku:'AOS-NOV26-ON2',starts:'2026-11-09T20:00:00-08:00'},
- {id:'dec-on1',month:'December 2026',style:'On1',name:'Precision & Flow',time:'6:30–7:50 PM',dates:'Mondays · Dec 7, 14, 21, 28',sku:'AOS-DEC26-ON1',starts:'2026-12-07T18:30:00-08:00'},
- {id:'dec-on2',month:'December 2026',style:'On2',name:'Connection & Musicality',time:'8:00–9:20 PM',dates:'Mondays · Dec 7, 14, 21, 28',sku:'AOS-DEC26-ON2',starts:'2026-12-07T20:00:00-08:00'},
+ {id:'dec-on1',month:'December 2026',style:'On1',name:'Precision & Flow',time:'7:00–8:20 PM · On1 & On2 together',dates:'Mondays · Dec 7, 14, 21, 28',sku:'AOS-DEC26-ON1',starts:'2026-12-07T19:00:00-08:00'},
+ {id:'dec-on2',month:'December 2026',style:'On2',name:'Connection & Musicality',time:'7:00–8:20 PM · On1 & On2 together',dates:'Mondays · Dec 7, 14, 21, 28',sku:'AOS-DEC26-ON2',starts:'2026-12-07T19:00:00-08:00'},
 ];
 const OPTION_BY_ID=Object.fromEntries(OPTIONS.map(o=>[o.id,o]));
 const PAID=new Set(['PAID','PARTIALLY_REFUNDED']);
