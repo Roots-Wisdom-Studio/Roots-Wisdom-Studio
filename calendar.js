@@ -20,6 +20,7 @@
     { dow: 2, title: 'Teens + Adults Capoeira · Ages 14+', start: '18:00', end: '19:00', group: 'capoeira', instructor: 'Uriel' },
     // October 6 is already represented by the special series-launch event below.
     { dow: 2, title: 'Vem Sambar! with Isabel', start: '19:30', end: '20:30', group: 'samba', instructor: 'Isabel De Montiel', starts: '2026-10-13', ends: '2026-12-08', note: 'Current cohort only · No drop-ins. Samba returns January 5–February 9, 2027.', registrationUrl: 'samba.html', registrationLabel: 'Program details →' },
+    { dow: 2, title: 'Vem Sambar! with Isabel', start: '19:30', end: '20:30', group: 'samba', instructor: 'Isabel De Montiel', starts: '2027-01-05', ends: '2027-02-09', note: 'Six-week series · Closed cohort · Ages 16+ · Complete beginners welcome · $180 full series · No drop-ins.', registrationUrl: 'https://pci.jotform.com/form/263356913068160', registrationDates: ['2027-01-05'], registrationLabel: 'Register Now →' },
     { dow: 3, title: 'Ground-based Mobility Flow', start: '14:00', end: '15:00', group: 'mobility', instructor: 'Uriel' },
     { dow: 3, title: 'Salsa — Absolute Beginner', start: '18:30', end: '19:25', group: 'salsa', instructor: 'Luis', registrationUrl: '/booking?class=Salsa+%E2%80%94+Absolute+Beginner&day=Wed&time=6%3A30+PM', registrationLabel: 'Book →' },
     { dow: 3, title: 'Salsa — Advanced Beginner', start: '19:30', end: '20:25', group: 'salsa', instructor: 'Luis', registrationUrl: '/booking?class=Salsa+%E2%80%94+Advanced+Beginner&day=Wed&time=7%3A30+PM', registrationLabel: 'Book →' },
@@ -73,7 +74,10 @@
 
   const capoeiraRodaDate = '2026-12-19';
 
-  const calendarEnd = '2026-12-31';
+  const calendarEnd = '2027-12-31';
+
+  // Studio closed for 2027 holidays: no classes of any kind on these dates.
+  const studioClosedDates = new Set(['2027-05-31', '2027-07-03', '2027-07-05', '2027-09-06']);
 
   function buildEvents(startDate) {
     const start = new Date(startDate);
@@ -85,8 +89,12 @@
       day.setDate(start.getDate() + offset);
       const key = dateKey(day);
       if (key > calendarEnd) break;
-      const winterBreak = key >= '2026-12-24' && key <= '2027-01-01';
-      const skipCapoeira = key === '2026-11-26' || winterBreak || key === capoeiraRodaDate;
+      const winterBreak = (key >= '2026-12-24' && key <= '2027-01-01') || (key >= '2027-12-24' && key <= '2028-01-01');
+      const thanksgiving = key === '2026-11-26' || key === '2027-11-25';
+      if (studioClosedDates.has(key)) continue;
+      const skipCapoeira = thanksgiving || winterBreak || key === capoeiraRodaDate;
+      const skipMobility = (key >= '2026-12-23' && key <= '2027-01-01') || winterBreak;
+      const salsaWinterBreak = key >= '2027-12-24' && key <= '2028-01-01';
       const lastSaturday = !skipCapoeira && isLastSaturday(day);
 
       weeklyClasses
@@ -94,6 +102,8 @@
         .filter((event) => !event.starts || key >= event.starts)
         .filter((event) => !event.ends || key <= event.ends)
         .filter((event) => event.group !== 'capoeira' || (!skipCapoeira && !lastSaturday))
+        .filter((event) => event.group !== 'mobility' || !skipMobility)
+        .filter((event) => event.group !== 'salsa' || !salsaWinterBreak)
         .filter((event) => !((salsaPrácticaDates.has(key) || key === '2026-11-25') && event.group === 'salsa'))
         .forEach((event, index) => events.push({ ...event, id: `weekly-${key}-${index}`, date: key, status: event.status || 'confirmed' }));
 
