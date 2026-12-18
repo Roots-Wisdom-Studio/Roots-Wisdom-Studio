@@ -1,5 +1,5 @@
 /* Minimal Samba additions layered on the existing calendar design. */
-.group-grid{grid-template-columns:repeat(6,1fr)}
+.group-grid{grid-template-columns:repeat(5,1fr)}
 .samba-note{background:#f5e7c5;border-left:4px solid var(--gold)}
 .event-card.samba,.event-card.samba.special{border-left-color:#b4871f!important;background:#fffaf0!important}
 .event-card.samba time,.discipline.samba{color:#684d10!important;background:#f3e2ad!important}

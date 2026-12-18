@@ -6,8 +6,7 @@
     { key: 'capoeira', label: 'Capoeira Families', short: 'Kids, youth, teens + adults' },
     { key: 'salsa', label: 'Salsa Community', short: 'Classes + community socials' },
     { key: 'samba', label: 'Samba', short: 'Guest program with Isabel' },
-    { key: 'mobility', label: 'Mobility', short: 'Ground-based mobility flow' },
-    { key: 'yoga', label: 'Yoga', short: 'Returning soon' }
+    { key: 'mobility', label: 'Mobility', short: 'Ground-based mobility flow' }
   ];
 
   const weeklyClasses = [
@@ -248,10 +247,6 @@
       programNote.innerHTML = '<div class="program-note"><span><strong>No class on Thanksgiving:</strong> Thursday, Nov 26<br><br><strong>Capoeira winter break: Thursday, Dec 24 – Friday, Jan 1</strong><br>Our last Capoeira class of the year is <strong>Tuesday, Dec 22</strong>. Then we’re taking some time to rest and be with family. Classes start again on <strong>Saturday, January 2</strong>, and we’ll come back refreshed and ready to play!<br><br><strong>What’s coming up:</strong><br><strong>Saturday, Nov 28.</strong> The All-Kids Community Class is at 10 AM, and Teens &amp; Adults is at 11 AM.<br><br><strong>Saturday, Dec 19, 10 AM: our year-end roda and potluck.</strong> We moved the December roda up a week so kids, teens, and adults can all be in one circle together. After the roda, stay for our Capoeira family potluck. (We moved it from Dec 5 so we can celebrate it all on one day.) Bring a dish and your family!</span></div>';
       return;
     }
-    if (activeGroup === 'yoga') {
-      programNote.innerHTML = '<div class="program-note yoga-note"><strong>Yoga Returning Soon</strong><span>Yoga is returning soon. Class and instructor details will be shared once confirmed.</span></div>';
-      return;
-    }
     if (activeGroup === 'mobility') {
       programNote.innerHTML = '<div class="program-note mobility-note"><strong>Mobility</strong><span>Ground-based Mobility Flow on Mondays + Wednesdays with Uriel.</span></div>';
       return;
@@ -272,7 +267,6 @@
       salsa: 'Browse upcoming Salsa classes, The Art of Salsa intensives, and community socials.',
       samba: 'Vem Sambar! runs January 5–February 9, Tuesdays, 7:30–8:30 PM. See program details for full-series registration.',
       capoeira: 'Browse upcoming Capoeira classes, combined family dates, and community gatherings.',
-      yoga: 'Yoga is returning soon. Class and instructor details will be shared once confirmed.',
       mobility: 'Browse the active Monday and Wednesday Ground-based Mobility Flow schedule.'
     };
     groupSummary.textContent = summaries[activeGroup] || summaries.all;
