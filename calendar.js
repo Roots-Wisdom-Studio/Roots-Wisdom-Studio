@@ -94,6 +94,7 @@
       if (studioClosedDates.has(key)) continue;
       const skipCapoeira = thanksgiving || winterBreak || key === capoeiraRodaDate;
       const skipMobility = (key >= '2026-12-23' && key <= '2027-01-01') || winterBreak;
+      const salsaWinterBreak = key >= '2027-12-24' && key <= '2028-01-01';
       const lastSaturday = !skipCapoeira && isLastSaturday(day);
 
       weeklyClasses
@@ -102,6 +103,7 @@
         .filter((event) => !event.ends || key <= event.ends)
         .filter((event) => event.group !== 'capoeira' || (!skipCapoeira && !lastSaturday))
         .filter((event) => event.group !== 'mobility' || !skipMobility)
+        .filter((event) => event.group !== 'salsa' || !salsaWinterBreak)
         .filter((event) => !((salsaPrácticaDates.has(key) || key === '2026-11-25') && event.group === 'salsa'))
         .forEach((event, index) => events.push({ ...event, id: `weekly-${key}-${index}`, date: key, status: event.status || 'confirmed' }));
 
