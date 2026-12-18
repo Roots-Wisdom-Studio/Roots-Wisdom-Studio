@@ -76,6 +76,9 @@
 
   const calendarEnd = '2027-12-31';
 
+  // Studio closed for 2027 holidays: no classes of any kind on these dates.
+  const studioClosedDates = new Set(['2027-05-31', '2027-07-03', '2027-07-05', '2027-09-06']);
+
   function buildEvents(startDate) {
     const start = new Date(startDate);
     start.setHours(0, 0, 0, 0);
@@ -88,6 +91,7 @@
       if (key > calendarEnd) break;
       const winterBreak = (key >= '2026-12-24' && key <= '2027-01-01') || (key >= '2027-12-24' && key <= '2028-01-01');
       const thanksgiving = key === '2026-11-26' || key === '2027-11-25';
+      if (studioClosedDates.has(key)) continue;
       const skipCapoeira = thanksgiving || winterBreak || key === capoeiraRodaDate;
       const skipMobility = (key >= '2026-12-23' && key <= '2027-01-01') || winterBreak;
       const lastSaturday = !skipCapoeira && isLastSaturday(day);
