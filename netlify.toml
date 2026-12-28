@@ -218,3 +218,8 @@ status = 301
     Cache-Control = "no-store"
     Referrer-Policy = "no-referrer"
     X-Robots-Tag = "noindex, nofollow"
+
+[[redirects]]
+  from = "/revive-judges-eye"
+  to = "/judges-eye.html"
+  status = 200
