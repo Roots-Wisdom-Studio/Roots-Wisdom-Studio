@@ -15,6 +15,11 @@ test('a sign-up is saved and shows in the list with the PIN only',async()=>{
  assert.equal((await call('GET','admin')).status,401);assert.equal((await call('GET','admin',null,'wrong-pin-99')).status,401);
  const l=await call('GET','admin',null,PIN);assert.equal(l.signups.length,1);assert.equal(l.signups[0].name,'Test Dancer');
 });
+test('dance goals are saved for the list, and can be left blank',async()=>{
+ const {call}=setup();await call('POST','signup',{...good,goalShort:' Clean spins ',goalLong:'Compete On2'});
+ const [s]=(await call('GET','admin',null,PIN)).signups;assert.equal(s.goalShort,'Clean spins');assert.equal(s.goalLong,'Compete On2');
+ assert.equal((await call('POST','signup',good)).status,201);
+});
 test('incomplete or made-up answers are refused and nothing is saved',async()=>{
  const {m,call}=setup();
  for(const bad of [{name:''},{phone:'555'},{adult:false},{date:'Friday'},{team:''},{team:'Other'},{years:''},{email:'nope'},{emergencyName:''},{emergencyPhone:'12'},{waiverAccepted:false},{signature:''},{signature:'Someone Else'}])assert.equal((await call('POST','signup',{...good,...bad})).status,400,JSON.stringify(bad));

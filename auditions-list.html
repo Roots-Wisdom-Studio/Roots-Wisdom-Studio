@@ -46,7 +46,7 @@ dl{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:6px 
 <script>
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-const DETAILS=[['perform','Performing'],['timing','Dances now'],['classes','Wednesday classes'],['experience','Performed or competed'],['weekly','Rehearsal day'],['commit','3-month commitment'],['emergency','Emergency contact'],['signed','Waiver'],['email','Email'],['video','Dance video'],['notes','Questions or notes']];
+const DETAILS=[['perform','Performing'],['timing','Dances now'],['classes','Wednesday classes'],['experience','Performed or competed'],['weekly','Rehearsal day'],['commit','3-month commitment'],['goalShort','Short-term goal'],['goalLong','Long-term goal'],['emergency','Emergency contact'],['signed','Waiver'],['email','Email'],['video','Dance video'],['notes','Questions or notes']];
 let pin='',data=null;
 async function api(path,body){
   const r=await fetch('/api/auditions/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:body&&JSON.stringify(body)});

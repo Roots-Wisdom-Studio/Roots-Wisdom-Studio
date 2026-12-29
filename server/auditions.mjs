@@ -29,7 +29,7 @@ const ID=/^[0-9]{13}-[a-f0-9-]{36}$/;
 const clean=(v,max)=>String(v??'').trim().slice(0,max);
 
 export function validate(body,now=new Date()){
- const s={name:clean(body.name,100),phone:clean(body.phone,40),email:clean(body.email,200),video:clean(body.video,500),notes:clean(body.notes,1000)};
+ const s={name:clean(body.name,100),phone:clean(body.phone,40),email:clean(body.email,200),video:clean(body.video,500),notes:clean(body.notes,1000),goalShort:clean(body.goalShort,500),goalLong:clean(body.goalLong,500)};
  if(!s.name)throw new AuditionError('Please enter your name');
  const digits=s.phone.replace(/\D/g,'').length;
  if(digits<10||digits>15)throw new AuditionError('Please enter your cell phone with area code');
