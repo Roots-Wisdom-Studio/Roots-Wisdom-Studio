@@ -223,3 +223,20 @@ status = 301
   from = "/revive-judges-eye"
   to = "/judges-eye.html"
   status = 200
+
+[[redirects]]
+  from = "/auditions"
+  to = "/auditions.html"
+  status = 200
+
+[[redirects]]
+  from = "/auditions-list"
+  to = "/auditions-list.html"
+  status = 200
+
+[[headers]]
+  for = "/auditions-list*"
+  [headers.values]
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"

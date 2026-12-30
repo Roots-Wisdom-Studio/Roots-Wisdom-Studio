@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Audition Sign-Ups · Luis</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F1E4;color:#12331F;font:17px/1.45 Jost,Futura,sans-serif}
+header{background:#17402A;color:#FFF6DC;border-bottom:5px solid #D9A441;padding:22px 16px}
+header>*,main{max-width:860px;margin-inline:auto}
+h1{font:400 30px/1.1 "Abril Fatface",Georgia,serif;color:#F5D27C;margin-block:0 4px}header p{margin-block:0}
+main{padding:20px 16px 60px}
+.pin{max-width:340px}.pin label{font-weight:600}
+input,select{font:inherit;width:100%;min-height:46px;padding:8px 12px;border:1px solid #7D9484;border-radius:10px;background:#fff;color:inherit;margin-top:6px}
+button{font:600 17px Jost,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:10px;background:#17402A;color:#FFF6DC;cursor:pointer}
+.pin button{margin-top:12px;width:100%}
+.err{color:#96260C;font-weight:600}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end;margin-bottom:8px}
+.tools label{font-weight:600}
+.person{background:#fff;border:1px solid #D8CFB8;border-radius:14px;margin-top:12px;padding:16px}
+.top{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+h2{font:400 24px/1.15 "Abril Fatface",Georgia,serif;margin:0}
+.top a,dd a{color:#17402A;font-weight:600;overflow-wrap:anywhere}
+.sum{margin:6px 0 0;font-weight:500}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}
+dl{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:6px 14px;margin:6px 0 12px}dt{color:#4C6354}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.dec{display:block;margin-top:12px;font-weight:600;max-width:300px}
+.rm{background:none;color:#96260C;padding:0;text-decoration:underline}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #D9A441;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>Audition sign-ups</h1><p>Couture Dance Alliance · Private list for Luis</p></header>
+<main>
+<form class="pin" id="pinForm"><label>PIN<input id="pin" type="password" autocomplete="current-password" required></label><button>Open the list</button></form>
+<p class="err" id="err" role="alert"></p>
+<section id="out" hidden>
+  <div class="tools"><label>Audition<select id="fd"></select></label><label>Team<select id="ft"><option value="">Both teams</option><option value="Just Couture">Just Couture (training)</option><option value="Couture Dance">Couture Dance (performance)</option></select></label><button id="refresh">Refresh</button></div>
+  <p id="count" role="status"></p>
+  <div id="people"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const DETAILS=[['perform','Performing'],['timing','Dances now'],['classes','Wednesday classes'],['experience','Performed or competed'],['weekly','Rehearsal day'],['commit','3-month commitment'],['goalShort','Short-term goal'],['goalLong','Long-term goal'],['emergency','Emergency contact'],['signed','Waiver'],['email','Email'],['video','Dance video'],['notes','Questions or notes']];
+let pin='',data=null;
+async function api(path,body){
+  const r=await fetch('/api/auditions/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:body&&JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Could not load the list. Please try again.');return d;
+}
+async function run(path,body){$('err').textContent='';try{data=await api(path,body);draw();return true}catch(e){$('err').textContent=e.message;return false}}
+function draw(){
+  $('pinForm').hidden=true;$('out').hidden=false;
+  if(!$('fd').options.length)for(const v of ['',...data.dates]){const o=el('option',v||'Both dates');o.value=v;$('fd').append(o)}
+  const shown=data.signups.filter(s=>(!$('fd').value||s.date===$('fd').value)&&s.team.startsWith($('ft').value));
+  $('count').textContent=data.signups.length?`Showing ${shown.length} of ${data.signups.length}, newest first`:'No sign-ups yet. They will show up here as people sign up.';
+  $('people').replaceChildren(...shown.map(person));
+}
+function person(r){
+  const s={...r,emergency:r.emergencyName&&`${r.emergencyName}, ${r.emergencyPhone}`,signed:r.waiver?.signedAt?`Signed by ${r.waiver.signature}, ${new Date(r.waiver.signedAt).toLocaleDateString()}`:'Not signed'};
+  const box=el('article',null,'person'),top=el('div',null,'top'),tel=el('a',s.phone);tel.href='tel:'+s.phone.replace(/[^\d+]/g,'');
+  top.append(el('h2',s.name),tel);
+  box.append(top,el('p',s.team.split(':')[0]+' · '+s.date,'sum'),el('p','Salsa experience: '+s.years,'sum'));
+  const lab=el('label','Your decision','dec'),sel=el('select');
+  for(const d of data.decisions){const o=el('option',d||'Not decided yet');o.value=d;o.selected=d===s.decision;sel.append(o)}
+  sel.onchange=async()=>{if(!await run('admin/decision',{id:s.id,decision:sel.value}))sel.value=s.decision};lab.append(sel);box.append(lab);
+  const more=el('details'),dl=el('dl');more.append(el('summary','All answers'));
+  for(const [k,label] of DETAILS){if(!s[k])continue;const dd=el('dd');
+    if(k==='video'&&/^https?:\/\//i.test(s[k])){const a=el('a',s[k]);a.href=s[k];a.target='_blank';a.rel='noopener noreferrer';dd.append(a)}else dd.textContent=s[k];
+    dl.append(el('dt',label),dd)}
+  dl.append(el('dt','Signed up'),el('dd',new Date(s.receivedAt).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})));
+  const rm=el('button','Remove this sign-up','rm');rm.type='button';
+  rm.onclick=()=>{if(confirm(`Remove ${s.name}? This can't be undone.`))run('admin/remove',{id:s.id})};
+  more.append(dl,rm);box.append(more);return box;
+}
+$('pinForm').onsubmit=e=>{e.preventDefault();pin=$('pin').value;run('admin')};
+$('refresh').onclick=()=>run('admin');$('fd').onchange=$('ft').onchange=draw;
+</script>
+</body>
+</html>
