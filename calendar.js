@@ -10,7 +10,7 @@
   ];
 
   const weeklyClasses = [
-    { dow: 1, title: 'Ground-based Mobility Flow', start: '12:30', end: '13:30', group: 'mobility', instructor: 'Uriel' },
+    { dow: 1, title: 'Ground-based Mobility Flow', start: '13:00', end: '14:00', group: 'mobility', instructor: 'Uriel' },
     { dow: 1, title: 'The Art of Salsa — On1 Precision & Flow', start: '18:30', end: '19:50', group: 'salsa', instructor: 'Luis', starts: '2026-11-09', ends: '2026-11-30', note: 'November 4-week intensive (Nov 9–30).', special: true },
     { dow: 1, title: 'The Art of Salsa — On2 Connection & Musicality', start: '20:00', end: '21:20', group: 'salsa', instructor: 'Luis', starts: '2026-11-09', ends: '2026-11-30', note: 'November 4-week intensive (Nov 9–30).', special: true },
     { dow: 1, title: 'The Art of Salsa — December Intensive (On1 & On2)', start: '19:00', end: '20:20', group: 'salsa', instructor: 'Luis', starts: '2026-12-07', ends: '2026-12-28', note: 'On1 and On2 together in one class · Mondays Dec 7–28 · Prior salsa experience · From $195 per series.', registrationUrl: '/art-of-salsa', registrationDates: ['2026-12-07'], registrationLabel: 'Register →', special: true },
@@ -20,7 +20,7 @@
     // October 6 is already represented by the special series-launch event below.
     { dow: 2, title: 'Vem Sambar! with Isabel', start: '19:30', end: '20:30', group: 'samba', instructor: 'Isabel De Montiel', starts: '2026-10-13', ends: '2026-12-08', note: 'Current cohort only · No drop-ins. Samba returns January 5–February 9, 2027.', registrationUrl: 'samba.html', registrationLabel: 'Program details →' },
     { dow: 2, title: 'Vem Sambar! with Isabel', start: '19:30', end: '20:30', group: 'samba', instructor: 'Isabel De Montiel', starts: '2027-01-05', ends: '2027-02-09', note: 'Six-week series · Closed cohort · Ages 16+ · Complete beginners welcome · $180 full series · No drop-ins.', registrationUrl: 'https://pci.jotform.com/form/263356913068160', registrationDates: ['2027-01-05'], registrationLabel: 'Register Now →' },
-    { dow: 3, title: 'Ground-based Mobility Flow', start: '14:00', end: '15:00', group: 'mobility', instructor: 'Uriel' },
+    { dow: 3, title: 'Ground-based Mobility Flow', start: '13:00', end: '14:00', group: 'mobility', instructor: 'Uriel' },
     { dow: 3, title: 'Salsa — Absolute Beginner', start: '18:30', end: '19:25', group: 'salsa', instructor: 'Luis', registrationUrl: '/booking?class=Salsa+%E2%80%94+Absolute+Beginner&day=Wed&time=6%3A30+PM', registrationLabel: 'Book →' },
     { dow: 3, title: 'Salsa — Advanced Beginner', start: '19:30', end: '20:25', group: 'salsa', instructor: 'Luis', registrationUrl: '/booking?class=Salsa+%E2%80%94+Advanced+Beginner&day=Wed&time=7%3A30+PM', registrationLabel: 'Book →' },
     { dow: 4, title: 'Kids Capoeira · Ages 4–7', start: '16:00', end: '17:00', group: 'capoeira', instructor: 'Uriel' },
