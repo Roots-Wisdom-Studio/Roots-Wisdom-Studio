@@ -92,7 +92,7 @@
       const thanksgiving = key === '2026-11-26' || key === '2027-11-25';
       if (studioClosedDates.has(key)) continue;
       const skipCapoeira = thanksgiving || winterBreak || key === capoeiraRodaDate;
-      const skipMobility = (key >= '2026-12-23' && key <= '2027-01-01') || winterBreak;
+      const skipMobility = (key >= '2026-12-23' && key <= '2027-01-04') || winterBreak;
       const salsaWinterBreak = key >= '2027-12-24' && key <= '2028-01-01';
       const lastSaturday = !skipCapoeira && isLastSaturday(day);
 
@@ -243,8 +243,8 @@
   }
 
   function renderProgramNote() {
-    if ((activeGroup === 'all' || activeGroup === 'capoeira') && dateKey(new Date()) <= '2027-01-04') {
-      programNote.innerHTML = '<div class="program-note"><span><strong>No Capoeira on Saturday, January 2.</strong><br>Classes start again on <strong>Tuesday, January 5</strong>, at our regular times. Happy New Year!</span></div>';
+    if (['all', 'capoeira', 'mobility'].includes(activeGroup) && dateKey(new Date()) <= '2027-01-04') {
+      programNote.innerHTML = '<div class="program-note"><span><strong>No classes on Saturday, January 2, or Monday, January 4.</strong><br>All classes start on <strong>Tuesday, January 5</strong>. Happy New Year!</span></div>';
       return;
     }
     if (activeGroup === 'mobility') {
