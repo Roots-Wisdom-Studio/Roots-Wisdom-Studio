@@ -65,8 +65,15 @@ async function readBody(request){
  throw new AuditionError('Please try again');
 }
 
+// The email sent to the studio for each new sign-up. Emergency contact and waiver details stay in the private list.
+export const signupAlert=s=>({
+ _subject:`New audition sign-up: ${s.name}, ${s.date}`,...(s.email?{_replyto:s.email,Email:s.email}:{}), // Formspree refuses an Email field that is not an address
+ Name:s.name,Phone:s.phone,Audition:s.date,Team:s.team,'Salsa experience':s.years,
+ Performing:s.perform||'Not answered',Notes:s.notes||'None','Full list':'https://rootsandwisdomstudio.com/auditions-list',
+});
+
 // store: {get(key), set(key,data), delete(key), keys()}
-export function createAuditions({store,pin,clock=()=>new Date()}){
+export function createAuditions({store,pin,clock=()=>new Date(),notify=async()=>{}}){
  const list=async()=>{
   const all=await Promise.all((await store.keys()).map(k=>store.get(k)));
   return {decisions:DECISIONS,dates:DATES.map(d=>d.value),signups:all.filter(Boolean).map(({waiver:{agreement,...waiver}={},...s})=>({...s,waiver})).sort((a,b)=>b.receivedAt.localeCompare(a.receivedAt))};
@@ -81,6 +88,7 @@ export function createAuditions({store,pin,clock=()=>new Date()}){
     if(clean(body.website,10))return json({ok:true}); // hidden field that only spam bots fill in
     const now=clock(),signup=validate(body,now),id=now.getTime()+'-'+randomUUID();
     await store.set(id,{id,receivedAt:now.toISOString(),decision:'',...signup});
+    try{await notify(signup);}catch{console.error('Audition alert could not be sent; the sign-up is saved.');}
     return json({ok:true,date:signup.date,signature:signup.waiver.signature,signedAt:signup.waiver.signedAt},201);
    }
    if(route.split(' ')[1].startsWith('admin')){

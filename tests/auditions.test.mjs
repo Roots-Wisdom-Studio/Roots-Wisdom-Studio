@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { createAuditions, CHOICES, DATES, WAIVER } from '../server/auditions.mjs';
+import { createAuditions, signupAlert, CHOICES, DATES, WAIVER } from '../server/auditions.mjs';
 const PIN='test-pin-123';
 const setup=(now='2027-01-02T12:00:00-08:00')=>{
  const m=new Map(),store={get:async k=>m.get(k)||null,set:async(k,v)=>{m.set(k,v)},delete:async k=>{m.delete(k)},keys:async()=>[...m.keys()]};
@@ -55,4 +55,17 @@ test('the exact waiver signed is kept with the sign-up',async()=>{
  assert.deepEqual(saved.agreement,WAIVER);assert.ok(saved.signedAt);assert.match(WAIVER.sections[0].text,/dance team auditions, team training and rehearsals/);
  const l=await call('GET','admin',null,PIN);assert.equal(l.signups[0].waiver.signature,'test  dancer');assert.equal(l.signups[0].waiver.agreement,undefined);
  assert.equal((await call('GET','waiver')).sha256,WAIVER.sha256);
+});
+test('each saved sign-up sends one alert, without emergency or waiver details',async()=>{
+ const sent=[],m=new Map(),handle=createAuditions({store:{set:async(k,v)=>{m.set(k,v)}},pin:PIN,clock:()=>new Date('2027-01-02'),notify:async s=>{assert.equal(m.size,1);sent.push(signupAlert(s));}});
+ const post=body=>handle(new Request('https://x.test/api/auditions/signup',{method:'POST',body:JSON.stringify(body)}));
+ assert.equal((await post({...good,name:''})).status,400);assert.equal((await post({...good,website:'spam'})).status,200);assert.equal(sent.length,0);
+ assert.equal((await post(good)).status,201);assert.equal(sent.length,1);
+ assert.equal(sent[0]._subject,'New audition sign-up: Test Dancer, Wed, January 6, 8:30 PM');assert.equal(sent[0].Phone,good.phone);
+ assert.ok(!('Email' in sent[0]));assert.equal(signupAlert({...good,email:'a@b.co'}).Email,'a@b.co');
+ assert.doesNotMatch(JSON.stringify(sent[0]),/Pat Example|555-0111|signature|sha256/);
+});
+test('a failed alert never loses the sign-up',async()=>{
+ const m=new Map(),handle=createAuditions({store:{set:async(k,v)=>{m.set(k,v)}},pin:PIN,clock:()=>new Date('2027-01-02'),notify:async()=>{throw Error('down')}});
+ assert.equal((await handle(new Request('https://x.test/api/auditions/signup',{method:'POST',body:JSON.stringify(good)}))).status,201);assert.equal(m.size,1);
 });
