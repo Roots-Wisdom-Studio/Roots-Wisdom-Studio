@@ -88,11 +88,11 @@
       day.setDate(start.getDate() + offset);
       const key = dateKey(day);
       if (key > calendarEnd) break;
-      const winterBreak = (key >= '2026-12-24' && key <= '2027-01-01') || (key >= '2027-12-24' && key <= '2028-01-01');
+      const winterBreak = (key >= '2026-12-24' && key <= '2027-01-02') || (key >= '2027-12-24' && key <= '2028-01-01');
       const thanksgiving = key === '2026-11-26' || key === '2027-11-25';
       if (studioClosedDates.has(key)) continue;
       const skipCapoeira = thanksgiving || winterBreak || key === capoeiraRodaDate;
-      const skipMobility = (key >= '2026-12-23' && key <= '2027-01-01') || winterBreak;
+      const skipMobility = (key >= '2026-12-23' && key <= '2027-01-04') || winterBreak;
       const salsaWinterBreak = key >= '2027-12-24' && key <= '2028-01-01';
       const lastSaturday = !skipCapoeira && isLastSaturday(day);
 
@@ -243,8 +243,8 @@
   }
 
   function renderProgramNote() {
-    if ((activeGroup === 'all' || activeGroup === 'capoeira') && dateKey(new Date()) <= '2027-01-01') {
-      programNote.innerHTML = '<div class="program-note"><span><strong>No class on Thanksgiving:</strong> Thursday, Nov 26<br><br><strong>Capoeira winter break: Thursday, Dec 24 – Friday, Jan 1</strong><br>Our last Capoeira class of the year is <strong>Tuesday, Dec 22</strong>. Then we’re taking some time to rest and be with family. Classes start again on <strong>Saturday, January 2</strong>, and we’ll come back refreshed and ready to play!<br><br><strong>What’s coming up:</strong><br><strong>Saturday, Nov 28.</strong> The All-Kids Community Class is at 10 AM, and Teens &amp; Adults is at 11 AM.<br><br><strong>Saturday, Dec 19, 10 AM: our year-end roda and potluck.</strong> We moved the December roda up a week so kids, teens, and adults can all be in one circle together. After the roda, stay for our Capoeira family potluck. (We moved it from Dec 5 so we can celebrate it all on one day.) Bring a dish and your family!</span></div>';
+    if (['all', 'capoeira', 'mobility'].includes(activeGroup) && dateKey(new Date()) <= '2027-01-04') {
+      programNote.innerHTML = '<div class="program-note"><span><strong>No classes on Saturday, January 2, or Monday, January 4.</strong><br>All classes start on <strong>Tuesday, January 5</strong>. Happy New Year!</span></div>';
       return;
     }
     if (activeGroup === 'mobility') {
